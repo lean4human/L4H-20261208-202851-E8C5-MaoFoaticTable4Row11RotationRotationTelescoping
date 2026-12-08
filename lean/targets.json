@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-202851-E8C5-MaoFoaticTable4Row11RotationRotationTelescoping",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Write each cycle of $\\pi$ with its largest label first, include fixed points as singleton cycles, and order the cycles by increasing largest label. The Foata bijection $F$ erases the parentheses. Its inverse cuts a one-line word immediately before each left-to-right maximum.\n\nPut $q(i)=n+1-i$ and let $Q^2(\\sigma)=q\\circ\\sigma\\circ q$ reverse the positions and complement the values in one-line notation. The action is $\\tau=Q^2\\circ F^{-1}\\circ Q^2\\circ F$.\n\nLet $\\operatorname{exc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)>i\\}$ and $\\operatorname{wexc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)\\ge i\\}$. Table 4, row 11 proposes the following pointwise identity with $f(\\sigma)=\\operatorname{exc}(\\sigma)$ for every $n\\ge 0$ and every $\\pi\\in S_n$.\n\n$$\n\\operatorname{wexc}(\\pi)+\\operatorname{exc}(\\pi)\n= f(\\pi)-f(\\tau(\\pi))+n\n$$",
+          "title": "Mao’s Foatic Homomesy, Table 4 row 11, rotation–rotation telescoping identity",
+          "value": "The specified excedance statistic gives an explicit telescoping function for the rotation–rotation action. Summing on any orbit shows that its average weak-excedance plus excedance count equals n."
+        },
+        "zh": {
+          "statement": "将 $\\pi$ 的每个环从该环的最大标号写起，不动点计作单元素环，再按各环的最大标号递增排列。去掉括号得到 Foata 双射 $F$。它的逆映射在单行字的每个从左到右极大元之前切分。\n\n令 $q(i)=n+1-i$，并令 $Q^2(\\sigma)=q\\circ\\sigma\\circ q$。在单行记法中，这个操作反转位置并对各值取补。取 $\\tau=Q^2\\circ F^{-1}\\circ Q^2\\circ F$。\n\n记 $\\operatorname{exc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)>i\\}$ 为超越位置数，$\\operatorname{wexc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)\\ge i\\}$ 为弱超越位置数。表 4 第 11 行取 $f(\\sigma)=\\operatorname{exc}(\\sigma)$，提出对每个 $n\\ge 0$ 及每个 $\\pi\\in S_n$ 均成立的逐点恒等式。\n\n$$\n\\operatorname{wexc}(\\pi)+\\operatorname{exc}(\\pi)\n= f(\\pi)-f(\\tau(\\pi))+n\n$$",
+          "title": "Mao《Foatic Homomesy》表 4 第 11 行的旋转–旋转伸缩恒等式",
+          "value": "超越位置数给出了旋转–旋转作用的一个显式伸缩函数。沿任一轨道求和，弱超越位置数与超越位置数之和的轨道平均值等于 n。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "Section 7, Table 4, row 11 and caption, printed and PDF p. 36. The list is introduced on p. 35.",
+        "path": "README.md",
+        "prior_credit": "Peter Mao proposes this function in row 11 and reports exact checks at n = 4, 5, 6, 7. His Lemma 5.3 gives des(Q²(w)) = des(w) by applying its reversal and complement identities to R(w). For u = F⁻¹(Q²(F(π))), Lemma 5.2 therefore gives anxc(u) = anxc(π). Apply Lemma 5.1 to Q²(u) and use (Q²)² = id to get exc(Q²(u)) = anxc(u). Since wexc(π) + anxc(π) = n, this gives the proposed pointwise identity after rearranging. At n = 0 all counts vanish.",
+        "revision": "5f6ed33e56e4dff409e661483c91768a5edb19eb",
+        "sha256": "bb2ff40940c743f530814546fb09f78ca3e7704dbc4f7fd5ffb84c8881a6cdfa"
+      },
+      "state": "preparing",
+      "target_digest": "02416fcac6402bc510451fc80b2c333972c1888df9e2274bd639a7e1be0af746"
+    }
+  }
 }
