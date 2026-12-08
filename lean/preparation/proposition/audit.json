@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set is represented by Fin 0. Its permutation group has one element.",
+      "clause": "permutation-domain",
+      "conclusion": "The conclusion holds over the whole family of finite symmetric groups.",
+      "definitions": "Fin n has labels 0 through n−1. Adding one gives the paper’s label set [n].",
+      "dependencies": "Definition 2.2 and Mathlib Equiv.Perm.",
+      "hypotheses": "The equation on the extra variable u selects the Foata preimage of the rotated word.",
+      "nonvacuity": "The identity permutation exists at each size. The inverse Foata bijection supplies u for each p.",
+      "quantifiers": "The quantifier n : ℕ includes all sizes, and p is an arbitrary permutation for each n.",
+      "scope_and_credit": "The domain is the nonnegative-size convention in Mao’s Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fixed points contribute singleton words. The empty permutation contributes the empty word.",
+      "clause": "canonical-foata-bijection",
+      "conclusion": "The resulting list is the one-line Foata image. Its inverse reads the left-to-right maximum cuts.",
+      "definitions": "SameCycle selects each cycle’s largest element. Finset.sort orders the selected representatives increasingly. The permutation list follows the cycle from that representative, with fixed points included explicitly.",
+      "dependencies": "Mao’s Definitions 2.4 and 2.9, Mathlib Perm.toList, and the independently checked fixed Foata definitions and inverse laws.",
+      "hypotheses": "A permutation on the finite carrier suffices to obtain disjoint cycles and their maxima.",
+      "nonvacuity": "Both directions of the fixed upstream Foata bijection hold at every positive size.",
+      "quantifiers": "The construction applies to every finite permutation and each element of its carrier.",
+      "scope_and_credit": "Mao uses the canonical-cycle version of the classical Foata bijection and credits its standard construction in Definition 2.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin.rev preserves the unique empty or singleton word.",
+      "clause": "rotation-rotation-action",
+      "conclusion": "The image in the right-hand statistic is Q²(F⁻¹(Q²(F(p)))).",
+      "definitions": "Reversing the list and mapping Fin.rev is the inner Q². Conjugation by Fin.revPerm is the outer Q².",
+      "dependencies": "Mao’s Definitions 2.9–2.11. TrureTuring MaoFoaticTableFour.rotation gives the same one-line reversal and complementation.",
+      "hypotheses": "The word equation is F(u) = Q²(F(p)). The inverse law therefore gives u = F⁻¹(Q²(F(p))).",
+      "nonvacuity": "An existence and uniqueness Lean check covers n = 0 and all positive sizes.",
+      "quantifiers": "The inner rotation is computed for every p, and the outer rotation acts on its unique inverse Foata image u.",
+      "scope_and_credit": "For p = 132 in S₃, u = 213, the row 10 image is 213 and the row 11 image is 132. Their excedance counts agree by Lemma 5.1. Mao specifies both actions as different rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both filters are empty. At a fixed point only the weak filter includes the position.",
+      "clause": "strict-and-weak-excedances",
+      "conclusion": "The left side adds the weak count and the strict count. The chosen function on the right is the strict count.",
+      "definitions": "The strict filter is i < p i. The weak filter is i ≤ p i and includes fixed points. Finset cardinalities are cast to ℤ.",
+      "dependencies": "Mao’s Definitions 2.5 and 2.7 and Mathlib finite cardinality.",
+      "hypotheses": "Fin n uses the usual total order and the label shift preserves it.",
+      "nonvacuity": "At the identity wexc is n and exc is zero. A nonidentity transposition in S₂ has a strict excedance.",
+      "quantifiers": "Each count ranges over every position of any input permutation of Fin n.",
+      "scope_and_credit": "The two counts and f = exc are the entries in Table 4, row 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 it reduces to 0 = 0. At n = 1 it reduces to 1 = 1.",
+      "clause": "pointwise-telescoping",
+      "conclusion": "The signed count identity is wexc(p) + exc(p) = exc(p) − exc(Q²(u)) + n.",
+      "definitions": "Substitute f = exc and c = n into the order of terms fixed by the Table 4 caption.",
+      "dependencies": "Lemmas 5.1–5.3 give the signed pointwise identity with the complementary counts. Lemma 4.1 explains its orbit consequence.",
+      "hypotheses": "The Foata-word premise identifies u uniquely and places no restriction on p.",
+      "nonvacuity": "The proof compiles with this exact frozen statement, including the n = 0 branch.",
+      "quantifiers": "The identity is required pointwise for all p at all sizes.",
+      "scope_and_credit": "Mao’s Table 4 states the candidate pointwise formula and reports checks at sizes 4 through 7. His earlier lemmas imply the complete statement. La Croix and Roby credit Sheridan-Rossi with the preceding orbit-average result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2cb6b756d0e458385c881ed04e9496b624e447ef649f34aa2937cdb528429c5f",
+  "repository": "lean4human/L4H-20261208-202851-E8C5-MaoFoaticTable4Row11RotationRotationTelescoping",
+  "reviewer_operation": "site-review-dGQYMMBkBPbmFc8PR4J4VJtoKeNnERjEn8o1xHCPM28",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and Lean preserve the nonnegative size, the canonical Foata map with fixed points, the two ordered rotations, both position counts, the prescribed function and the signed pointwise equality. The word premise is uniquely satisfiable for every permutation. Put u = F⁻¹(Q²(F(p))). Lemma 5.3 applied to reversal and complement gives des(Q²(w)) = des(w). By Lemma 5.2, anxc(u) = anxc(p). Lemma 5.1 applied to Q²(u) gives exc(Q²(u)) = anxc(u), since rotation is involutive. The weak excedance and antiexcedance counts partition the positions, which yields the displayed formula. The zero-size identity holds with empty counts. Row 10 uses the same scalar equality after Lemma 5.1 and specifies the distinct inversion action. The proof checks all sizes and uses the fixed TrureTuring definitions and inverse laws as infrastructure.",
+  "source_digest": "bb2ff40940c743f530814546fb09f78ca3e7704dbc4f7fd5ffb84c8881a6cdfa",
+  "target_id": "proposition"
+}
