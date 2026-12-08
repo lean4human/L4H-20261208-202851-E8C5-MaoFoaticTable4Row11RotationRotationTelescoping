@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a nonnegative integer, $[n]=\\{1,\\dots,n\\}$ and $\\pi$ an arbitrary permutation of $[n]$. For $n=0$ the word and the cycle decomposition are empty.",
+      "id": "permutation-domain",
+      "lean_fragment": "∀ (n : ℕ) (p u : Perm (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write each cycle of $\\pi$ with its largest label first, include fixed points as singleton cycles, and order the cycles by increasing largest label. The Foata bijection $F$ erases the parentheses. Its inverse cuts a one-line word immediately before each left-to-right maximum.",
+      "id": "canonical-foata-bijection",
+      "lean_fragment": "def l4hMaoRow11CycleMax {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Perm (Fin n)) (x : Fin n) :\n    Decidable (l4hMaoRow11CycleMax p x) := by\n  unfold l4hMaoRow11CycleMax\n  infer_instance\n\n/-- Include fixed points as singleton cycles. -/\ndef l4hMaoRow11Cycle {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : List (Fin n) :=\n  if p x = x then [x] else p.toList x\n\n/-- Concatenate the cycles in order of increasing maxima, starting each at its maximum. -/\ndef l4hMaoRow11FoataWord {n : ℕ} (p : Perm (Fin n)) : List (Fin n) :=\n  ((Finset.univ.filter (l4hMaoRow11CycleMax p)).sort (· ≤ ·)).flatMap (l4hMaoRow11Cycle p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $q(i)=n+1-i$ and let $Q^2(\\sigma)=q\\circ\\sigma\\circ q$ reverse the positions and complement the values in one-line notation. The action is $\\tau=Q^2\\circ F^{-1}\\circ Q^2\\circ F$.",
+      "id": "rotation-rotation-action",
+      "lean_fragment": "def l4hMaoRow11Rotation {n : ℕ} (p : Perm (Fin n)) : Perm (Fin n) :=\n  (Fin.revPerm.trans p).trans Fin.revPerm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{exc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)>i\\}$ and $\\operatorname{wexc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)\\ge i\\}$.",
+      "id": "strict-and-weak-excedances",
+      "lean_fragment": "def l4hMaoRow11Exc {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => i < p i)).card\n\ndef l4hMaoRow11Wexc {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => i ≤ p i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{wexc}(\\pi)+\\operatorname{exc}(\\pi)\n= f(\\pi)-f(\\tau(\\pi))+n",
+      "id": "pointwise-telescoping",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin n)),\n    l4hMaoRow11FoataWord u = (l4hMaoRow11FoataWord p).reverse.map Fin.rev →\n    l4hMaoRow11Wexc p + l4hMaoRow11Exc p =\n      l4hMaoRow11Exc p - l4hMaoRow11Exc (l4hMaoRow11Rotation u) + (n : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5f6ed33e56e4dff409e661483c91768a5edb19eb",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the pointwise formula in Table 4, row 11, with exc as the prescribed function, constant n, and two occurrences of reverse complementation in the action.",
+      "credit": "Peter Mao gives this proposed function in Foatic Homomesy, arXiv:2610.40882v1, 29 October 2026, and reports exact checks at sizes 4 through 7. The full pointwise equality follows from his Lemmas 5.1–5.3. La Croix and Roby, arXiv:2008.03292v1, p. 5, credit Elizabeth Sheridan-Rossi with the earlier rotation–rotation orbit-average result. The thesis full text was unavailable, so priority for this particular pointwise formula remains unverified.",
+      "motivation": "Section 7 specifies a telescoping function for a statistic and a Foatic action. Summing the pointwise equality around a rotation–rotation orbit gives average n for the sum of the weak and strict excedance counts.",
+      "statement": "Write each cycle of $\\pi$ with its largest label first, include fixed points as singleton cycles, and order the cycles by increasing largest label. The Foata bijection $F$ erases the parentheses. Its inverse cuts a one-line word immediately before each left-to-right maximum.\n\nPut $q(i)=n+1-i$ and let $Q^2(\\sigma)=q\\circ\\sigma\\circ q$ reverse the positions and complement the values in one-line notation. The action is $\\tau=Q^2\\circ F^{-1}\\circ Q^2\\circ F$.\n\nLet $\\operatorname{exc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)>i\\}$ and $\\operatorname{wexc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)\\ge i\\}$. Table 4, row 11 proposes the following pointwise identity with $f(\\sigma)=\\operatorname{exc}(\\sigma)$ for every $n\\ge 0$ and every $\\pi\\in S_n$.\n\n$$\n\\operatorname{wexc}(\\pi)+\\operatorname{exc}(\\pi)\n= f(\\pi)-f(\\tau(\\pi))+n\n$$",
+      "title": "Mao’s Foatic Homomesy, Table 4 row 11, rotation–rotation telescoping identity"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化表 4 第 11 行的逐点公式，指定严格超越数为伸缩函数，常数为 n，并在作用的两处都使用反转取补。",
+      "credit": "Peter Mao 在 2026 年 10 月 29 日的 arXiv:2610.40882v1 提出这个伸缩函数，报告了大小 4 至 7 的精确检查。完整逐点等式可由他的引理 5.1–5.3 推出。La Croix 与 Roby 在 arXiv:2008.03292v1 第 5 页将较早的旋转–旋转轨道平均结果归于 Elizabeth Sheridan-Rossi。学位论文全文尚无法读取，这条逐点公式的更早出处待核实。",
+      "motivation": "第 7 节为给定的统计量和 Foatic 作用指定伸缩函数。沿旋转–旋转作用的任一轨道对逐点等式求和，得到弱超越数与严格超越数之和的平均值为 n。",
+      "statement": "将 $\\pi$ 的每个环从该环的最大标号写起，不动点计作单元素环，再按各环的最大标号递增排列。去掉括号得到 Foata 双射 $F$。它的逆映射在单行字的每个从左到右极大元之前切分。\n\n令 $q(i)=n+1-i$，并令 $Q^2(\\sigma)=q\\circ\\sigma\\circ q$。在单行记法中，这个操作反转位置并对各值取补。取 $\\tau=Q^2\\circ F^{-1}\\circ Q^2\\circ F$。\n\n记 $\\operatorname{exc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)>i\\}$ 为超越位置数，$\\operatorname{wexc}(\\sigma)=\\#\\{i\\in[n]:\\sigma(i)\\ge i\\}$ 为弱超越位置数。表 4 第 11 行取 $f(\\sigma)=\\operatorname{exc}(\\sigma)$，提出对每个 $n\\ge 0$ 及每个 $\\pi\\in S_n$ 均成立的逐点恒等式。\n\n$$\n\\operatorname{wexc}(\\pi)+\\operatorname{exc}(\\pi)\n= f(\\pi)-f(\\tau(\\pi))+n\n$$",
+      "title": "Mao《Foatic Homomesy》表 4 第 11 行的旋转–旋转伸缩恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-202851-E8C5-MaoFoaticTable4Row11RotationRotationTelescoping",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the permutation and word are unique and the counts vanish. At n = 1 all points are fixed, wexc is one and exc is zero.",
+    "correspondence": {
+      "conclusion": "At every input permutation p, wexc(p) + exc(p) equals exc(p) minus exc of the rotation–rotation image plus the size.",
+      "correspondence": "Translate each label i : Fin n to i + 1. The sorted cycle maxima give the canonical word with singleton cycles. The reflected word is F after the inner rotation, so the relation determines u as its inverse Foata image. The outer Fin.revPerm conjugation recovers the second rotation. Signed arithmetic takes place in ℤ.",
+      "definitions": "Definitions 2.2–2.7 and 2.9–2.11 give the finite permutation, weak and strict excedances, Foata map, rotation, and order of the two actions.",
+      "hypotheses": "An arbitrary nonnegative size and a permutation of that size. The additional Lean variable u is fixed uniquely by the Foata-word equation.",
+      "reviewer": "site-review-dGQYMMBkBPbmFc8PR4J4VJtoKeNnERjEn8o1xHCPM28",
+      "scope": "The pointwise assertion for the specified action and specified function in row 11. Row 10 replaces the outer rotation by inversion. Its scalar term agrees through Lemma 5.1 and its permutation action differs. Row 13 shares the action and uses record statistics.",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7 Table 4, row 11 and caption, printed and PDF page 36. The conjecture list is introduced on page 35."
+    },
+    "dependencies": "The frozen target depends on Mathlib permutations, finite-set sorting and Fin.rev. The independently compiled proof uses the fixed TrureTuring statements for the canonical Foata map and its two inverse laws, and proves the necessary statistic identities locally.",
+    "domains": "All n : ℕ and Perm (Fin n), identified with S_n by adding one to both positions and values.",
+    "nonvacuity": "For positive size the pinned Lean forward and inverse laws give the unique permutation u whose canonical word is the rotated word. For size zero the unique empty permutation supplies the witness.",
+    "preparer": "site-publication-5f6ed33e56e4dff409e661483c91768a5edb19eb",
+    "reviewer": "site-review-dGQYMMBkBPbmFc8PR4J4VJtoKeNnERjEn8o1xHCPM28",
+    "source_sha256": "bb2ff40940c743f530814546fb09f78ca3e7704dbc4f7fd5ffb84c8881a6cdfa",
+    "target_digest": "02416fcac6402bc510451fc80b2c333972c1888df9e2274bd639a7e1be0af746"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "Section 7, Table 4, row 11 and caption, printed and PDF p. 36. The list is introduced on p. 35.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao proposes this function in row 11 and reports exact checks at n = 4, 5, 6, 7. His Lemma 5.3 gives des(Q²(w)) = des(w) by applying its reversal and complement identities to R(w). For u = F⁻¹(Q²(F(π))), Lemma 5.2 therefore gives anxc(u) = anxc(π). Apply Lemma 5.1 to Q²(u) and use (Q²)² = id to get exc(Q²(u)) = anxc(u). Since wexc(π) + anxc(π) = n, this gives the proposed pointwise identity after rearranging. At n = 0 all counts vanish.",
+    "revision": "5f6ed33e56e4dff409e661483c91768a5edb19eb",
+    "sha256": "bb2ff40940c743f530814546fb09f78ca3e7704dbc4f7fd5ffb84c8881a6cdfa"
+  },
+  "source_digest": "bb2ff40940c743f530814546fb09f78ca3e7704dbc4f7fd5ffb84c8881a6cdfa",
+  "sources": {
+    "README.md": {
+      "sha256": "bb2ff40940c743f530814546fb09f78ca3e7704dbc4f7fd5ffb84c8881a6cdfa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Cycle.Concrete\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.Fin.Rev\n\nopen Equiv Equiv.Perm\n\n/-- The initial label of a canonical cycle is its maximum. -/\ndef l4hMaoRow11CycleMax {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Perm (Fin n)) (x : Fin n) :\n    Decidable (l4hMaoRow11CycleMax p x) := by\n  unfold l4hMaoRow11CycleMax\n  infer_instance\n\n/-- Include fixed points as singleton cycles. -/\ndef l4hMaoRow11Cycle {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : List (Fin n) :=\n  if p x = x then [x] else p.toList x\n\n/-- Concatenate the cycles in order of increasing maxima, starting each at its maximum. -/\ndef l4hMaoRow11FoataWord {n : ℕ} (p : Perm (Fin n)) : List (Fin n) :=\n  ((Finset.univ.filter (l4hMaoRow11CycleMax p)).sort (· ≤ ·)).flatMap (l4hMaoRow11Cycle p)\n\n/-- Reverse the positions and complement the values. -/\ndef l4hMaoRow11Rotation {n : ℕ} (p : Perm (Fin n)) : Perm (Fin n) :=\n  (Fin.revPerm.trans p).trans Fin.revPerm\n\ndef l4hMaoRow11Exc {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => i < p i)).card\n\ndef l4hMaoRow11Wexc {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => i ≤ p i)).card\n\n/-- The word equation specifies u = F⁻¹(Q²(F(p))). The outer action is Q²(u). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin n)),\n    l4hMaoRow11FoataWord u = (l4hMaoRow11FoataWord p).reverse.map Fin.rev →\n    l4hMaoRow11Wexc p + l4hMaoRow11Exc p =\n      l4hMaoRow11Exc p - l4hMaoRow11Exc (l4hMaoRow11Rotation u) + (n : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "02416fcac6402bc510451fc80b2c333972c1888df9e2274bd639a7e1be0af746"
+  },
+  "target_id": "proposition"
+}

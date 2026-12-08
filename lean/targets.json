@@ -24,6 +24,30 @@
           "value": "超越位置数给出了旋转–旋转作用的一个显式伸缩函数。沿任一轨道求和，弱超越位置数与超越位置数之和的轨道平均值等于 n。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the permutation and word are unique and the counts vanish. At n = 1 all points are fixed, wexc is one and exc is zero.",
+        "correspondence": {
+          "conclusion": "At every input permutation p, wexc(p) + exc(p) equals exc(p) minus exc of the rotation–rotation image plus the size.",
+          "correspondence": "Translate each label i : Fin n to i + 1. The sorted cycle maxima give the canonical word with singleton cycles. The reflected word is F after the inner rotation, so the relation determines u as its inverse Foata image. The outer Fin.revPerm conjugation recovers the second rotation. Signed arithmetic takes place in ℤ.",
+          "definitions": "Definitions 2.2–2.7 and 2.9–2.11 give the finite permutation, weak and strict excedances, Foata map, rotation, and order of the two actions.",
+          "hypotheses": "An arbitrary nonnegative size and a permutation of that size. The additional Lean variable u is fixed uniquely by the Foata-word equation.",
+          "reviewer": "site-review-dGQYMMBkBPbmFc8PR4J4VJtoKeNnERjEn8o1xHCPM28",
+          "scope": "The pointwise assertion for the specified action and specified function in row 11. Row 10 replaces the outer rotation by inversion. Its scalar term agrees through Lemma 5.1 and its permutation action differs. Row 13 shares the action and uses record statistics.",
+          "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7 Table 4, row 11 and caption, printed and PDF page 36. The conjecture list is introduced on page 35."
+        },
+        "dependencies": "The frozen target depends on Mathlib permutations, finite-set sorting and Fin.rev. The independently compiled proof uses the fixed TrureTuring statements for the canonical Foata map and its two inverse laws, and proves the necessary statistic identities locally.",
+        "domains": "All n : ℕ and Perm (Fin n), identified with S_n by adding one to both positions and values.",
+        "evidence": {
+          "audit_sha256": "07ab99f931e63fe2d9665791927519b3acfbef02c275c5baca1d0879be41bbd3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cb6b756d0e458385c881ed04e9496b624e447ef649f34aa2937cdb528429c5f"
+        },
+        "nonvacuity": "For positive size the pinned Lean forward and inverse laws give the unique permutation u whose canonical word is the rotated word. For size zero the unique empty permutation supplies the witness.",
+        "preparer": "site-publication-5f6ed33e56e4dff409e661483c91768a5edb19eb",
+        "reviewer": "site-review-dGQYMMBkBPbmFc8PR4J4VJtoKeNnERjEn8o1xHCPM28",
+        "source_sha256": "bb2ff40940c743f530814546fb09f78ca3e7704dbc4f7fd5ffb84c8881a6cdfa",
+        "target_digest": "02416fcac6402bc510451fc80b2c333972c1888df9e2274bd639a7e1be0af746"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "5f6ed33e56e4dff409e661483c91768a5edb19eb",
         "sha256": "bb2ff40940c743f530814546fb09f78ca3e7704dbc4f7fd5ffb84c8881a6cdfa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02416fcac6402bc510451fc80b2c333972c1888df9e2274bd639a7e1be0af746"
     }
   }
